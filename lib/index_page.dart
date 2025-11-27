@@ -3,31 +3,33 @@ import 'home_page.dart';
 import 'setting_page.dart';
 import 'shearch.dart';
 import 'acount_page.dart';
-class index extends StatefulWidget {
-  const index({super.key});
+
+class Indexpage extends StatefulWidget {
+  const Indexpage({super.key});
 
   @override
-  State<index> createState() => _indexState();
+  State<Indexpage> createState() => _IndexpageState();
 }
 
-class _indexState extends State<index> {
-  int bottomnavbar=0;
-  List<Widget> pages=[
-    home(),
-    search(),
-    setting(),
-    acount() ];
+class _IndexpageState extends State<Indexpage> {
+  int _bottomNavbar = 0;
+  List<Widget> _pages = [
+    Homepage(),
+    Searchpage(),
+    Settingspage(),
+    Accountpage(),
+  ];
 
-  String gittitle(int index){
-    switch(index){
+  String _gittitle(int index){
+    switch (index){
       case 0:
         return 'الصفحة الرئيسية';
       case 1:
-        return 'البحث';
+        return 'صفحة البحث';
       case 2:
-        return 'الاعدادات';
+        return 'صفحة الاعدادات';
       case 3:
-        return 'الحساب';
+        return 'صفحة الحساب';
       default:
         return 'صفحة';
     }
@@ -35,34 +37,32 @@ class _indexState extends State<index> {
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       appBar: AppBar(
-        title: Text(gittitle(bottomnavbar)),
+        title: Text(_gittitle(_bottomNavbar),style: TextStyle(color: Colors.white,fontWeight: FontWeight.bold,),),
         backgroundColor: Colors.blue,
       ),
+
       body: IndexedStack(
-        index:bottomnavbar ,
-        children:pages ,
+        index: _bottomNavbar,
+        children: _pages,
       ),
       bottomNavigationBar: BottomNavigationBar(
-          currentIndex: bottomnavbar,
-          onTap: (index){
-            setState(() {
-              bottomnavbar=index;
-            });
-          },
-          selectedItemColor: Colors.blue,
-          unselectedItemColor: Colors.grey,
-          items: [
-            BottomNavigationBarItem(icon: Icon(Icons.home,),label: "الصفحة الرئسية"),
-            BottomNavigationBarItem(icon: Icon(Icons.search,),label: "البحث"),
-            BottomNavigationBarItem(icon: Icon(Icons.settings,),label: "الاعدادات"),
-            BottomNavigationBarItem(icon: Icon(Icons.account_box,),label: "الحساب"),
-
-          ]
+        currentIndex: _bottomNavbar,
+        onTap: (index){
+          setState(() {
+            _bottomNavbar = index;
+          });
+        },
+        selectedItemColor: Colors.blue,
+        unselectedItemColor: Colors.grey[600],
+        items: [
+          BottomNavigationBarItem(icon: Icon(Icons.home),label: 'الرئيسية'),
+          BottomNavigationBarItem(icon: Icon(Icons.search),label: 'البحث'),
+          BottomNavigationBarItem(icon: Icon(Icons.settings),label: 'الاعدادات'),
+          BottomNavigationBarItem(icon: Icon(Icons.account_box),label: 'الحساب'),
+        ],
       ),
     );
-
   }
 }
